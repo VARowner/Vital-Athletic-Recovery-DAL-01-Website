@@ -38,7 +38,7 @@ Static HTML/CSS/JS — no build step, no framework. Currently hosted on **GitHub
 
 - **GymMaster booking** — every CTA routes to the right GymMaster product or signup. URLs are mapped in the script block at the bottom of `index.html`.
 - **Live class schedule** — the Classes section embeds the GymMaster public class calendar.
-- **7-Days-for-$59 popup** — surfaces 8 seconds after every page load, routes to the 7-day-pass product.
+- **7-Days-for-$59 popup** — surfaces 8 seconds after the first load (sooner for `?offer=trial`), then stays hidden for 7 days after it is shown or dismissed. Claiming the offer hides it permanently. The 7-day window is `POPUP_SUPPRESS_DAYS` in `index.html`. If storage is blocked, it shows on every page load again. Routes to the 7-day-pass product.
 - **JSON-LD structured data** — HealthClub, LocalBusiness, FAQPage, BreadcrumbList, Product, Service entries.
 - **Google Tag Manager** — `GTM-P73DQ4WR` installed on every page; configure GA4 (and any other tag) inside GTM.
 - **Mobile menu** — hamburger drawer below 900px; the hero video is replaced with the poster image on phones.

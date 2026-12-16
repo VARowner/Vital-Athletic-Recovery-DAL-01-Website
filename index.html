@@ -2103,7 +2103,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
 <nav aria-label="Primary">
-  <a href="#" class="logo" aria-label="Vital Athletic Recovery — home">
+  <a href="index.html" class="logo" aria-label="Vital Athletic Recovery — home">
     <img src="assets/var-logo-horizontal-light.png" alt="Vital Athletic Recovery" />
   </a>
   <ul class="nav-links">
@@ -2730,9 +2730,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="foot-col">
       <h4>Join</h4>
       <ul>
-        <li><a href="#">Memberships</a></li>
-        <li><a href="#">Class Packs</a></li>
-        <li><a href="#">Day Pass</a></li>
+        <li><a href="memberships.html">Memberships</a></li>
+        <li><a href="#classes">Class Packs</a></li>
+        <li><a href="#day-pass">Day Pass</a></li>
         <li><a href="https://vitalathleticrecovery.gymmasteronline.com/portal" target="_blank" rel="noopener">Member Login</a></li>
       </ul>
     </div>
@@ -3507,9 +3507,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ===================================================================
      SPECIALS MODAL
-     Appears 8 seconds after page load. CTA routes to the GymMaster
-     7-day-pass product. Edit copy, imagery, or product URL in this
-     block; the entire popup behavior lives in the script below.
+     Appears 8 seconds after the first load (sooner for ?offer=trial).
+     After it is shown or dismissed it stays hidden for
+     POPUP_SUPPRESS_DAYS. Claiming the offer hides it permanently.
+     CTA routes to the GymMaster product. Edit copy, imagery, or
+     product URL in this block; the entire popup behavior lives in
+     the script below.
 ================================================================== -->
 <div class="special-overlay" id="specialOverlay" role="dialog" aria-modal="true" aria-labelledby="specialHeadline" aria-hidden="true">
   <div class="special-modal">
@@ -3567,15 +3570,53 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script>
   (function() {
-    // Popup surfaces on every page load. No dismissal suppression —
-    // visitors see it again the next time they land on the page.
+    // After the popup is shown or dismissed, it stays hidden for
+    // POPUP_SUPPRESS_DAYS. Claiming the offer (the claim/CTA button, or
+    // a form submit inside the popup) hides it permanently. Both are
+    // remembered in localStorage, including on ?offer=trial visits.
+    // If storage is blocked, the popup shows on every load as before.
     //
     // Paid traffic can request a specific offer with ?offer=trial
     // so the popup matches the ad they clicked. Default is the day-pass offer.
     const overlay  = document.getElementById('specialOverlay');
     const closeBtn = document.getElementById('specialClose');
     const dismiss  = document.getElementById('specialDismiss');
+    const claim    = document.getElementById('specialClaim');
     if (!overlay) return;
+
+    const POPUP_KEY = 'var_offer_popup';
+    // Change this number to adjust how long a shown or dismissed popup stays hidden.
+    const POPUP_SUPPRESS_DAYS = 7;
+    const POPUP_SUPPRESS_MS = POPUP_SUPPRESS_DAYS * 24 * 60 * 60 * 1000;
+    function readPopupState() {
+      try {
+        const raw = window.localStorage.getItem(POPUP_KEY);
+        if (!raw) return {};
+        const data = JSON.parse(raw);
+        return data && typeof data === 'object' ? data : {};
+      } catch (e) {
+        return null; // storage blocked or unreadable — caller shows the popup
+      }
+    }
+    function popupSuppressed() {
+      const data = readPopupState();
+      if (data === null) return false;
+      if (data.claimed) return true;
+      const last = Math.max(Number(data.shownAt) || 0, Number(data.dismissedAt) || 0);
+      return last > 0 && (Date.now() - last) < POPUP_SUPPRESS_MS;
+    }
+    function rememberPopup(field, value) {
+      try {
+        const existing = readPopupState();
+        const data = existing && typeof existing === 'object' ? existing : {};
+        data[field] = value === undefined ? Date.now() : value;
+        window.localStorage.setItem(POPUP_KEY, JSON.stringify(data));
+      } catch (e) { /* private mode / storage blocked — ignore */ }
+    }
+    function rememberClaim() {
+      rememberPopup('claimed', true);
+    }
+    if (popupSuppressed()) return;
 
     const OFFERS = {
       daypass: {
@@ -3633,11 +3674,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       overlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       window.dataLayer = window.dataLayer || [];
+      rememberPopup('shownAt');
       window.dataLayer.push({ event: 'popup_shown', popup: OFFER.tag });
       // Mirror to Meta so paid landings register even before the outbound click
       if (typeof fbq === 'function') { fbq('track', 'ViewContent', { content_name: OFFER.tag }); }
     }
     function close(reason) {
+      rememberPopup('dismissedAt');
       overlay.classList.remove('open');
       overlay.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
@@ -3652,6 +3695,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     closeBtn.addEventListener('click', () => close('close_button'));
     dismiss.addEventListener('click', () => close('maybe_later'));
+    if (claim) claim.addEventListener('click', rememberClaim);
+    overlay.addEventListener('submit', (e) => {
+      if (e.target && e.target.closest && e.target.closest('.special-modal')) rememberClaim();
+    });
     overlay.addEventListener('click', (e) => { if (e.target === overlay) close('backdrop'); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.classList.contains('open')) close('escape_key'); });
   })();
