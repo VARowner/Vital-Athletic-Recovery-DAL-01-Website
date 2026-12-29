@@ -61,14 +61,14 @@ fbq('track', 'PageView');
 <meta name="facebook-domain-verification" content="5jzzvwg6kc0d48ahudl6fr8oq4cdzf" />
 
 <title>First Visit 50% Off | Vital Athletic Recovery · East Dallas</title>
-<meta name="description" content="Your first recovery visit at Vital Athletic Recovery is 50% off: cold plunge, sauna, red light therapy, compression and recovery tools at 718 N. Buckner Blvd., Suite 416, East Dallas." />
+<meta name="description" content="Your first recovery visit at Vital Athletic Recovery is $17.50 + tax (50% off): cold plunge, sauna, red light therapy, compression and recovery tools at 718 N. Buckner Blvd., Suite 416, East Dallas." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://www.vitalathleticrecovery.com/first-visit" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Vital Athletic Recovery" />
 <meta property="og:title" content="Your First Recovery Visit Is 50% Off" />
-<meta property="og:description" content="Your first recovery visit at Vital Athletic Recovery is 50% off: cold plunge, sauna, red light therapy, compression and recovery tools at 718 N. Buckner Blvd., Suite 416, East Dallas." />
+<meta property="og:description" content="Your first recovery visit at Vital Athletic Recovery is $17.50 + tax (50% off): cold plunge, sauna, red light therapy, compression and recovery tools at 718 N. Buckner Blvd., Suite 416, East Dallas." />
 <meta property="og:url" content="https://www.vitalathleticrecovery.com/first-visit" />
 
 <meta name="theme-color" content="#8a6536" />
@@ -747,6 +747,80 @@ fbq('track', 'PageView');
     .pg-two, .pg-tiers { grid-template-columns: 1fr; gap: 20px; }
     .pg-btn { width: 100%; }
   }
+  /* First-visit price and photos */
+  .fv-price { font-size: 20px; color: var(--ink-dim); margin-top: 24px; }
+  .fv-price strong { font-family: var(--serif); font-weight: 600; font-size: 46px; line-height: 1; color: var(--ink); margin-right: 6px; }
+  .fv-price s { margin-left: 10px; color: var(--ink-mute); }
+  .fv-photos { max-width: 1080px; margin: 0 auto 24px; padding: 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .fv-photos figure { margin: 0; }
+  .fv-photos .fv-wide { grid-column: 1 / -1; }
+  .fv-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 2px; }
+  .fv-photos .fv-wide img { aspect-ratio: 16 / 9; }
+  .fv-photos figcaption { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-mute); margin-top: 10px; }
+  .testimonial {
+    background: var(--ink);
+    color: var(--ink-inverse);
+    text-align: center;
+    padding: 160px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonial::before {
+    content: '"';
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--serif);
+    font-size: 240px;
+    color: var(--accent);
+    opacity: 0.35;
+    line-height: 1;
+  }
+  .testimonial::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    right: -10%;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(138,101,54,0.18), transparent 65%);
+    pointer-events: none;
+  }
+  .testimonial-quote {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(28px, 3.5vw, 44px);
+    line-height: 1.3;
+    max-width: 900px;
+    margin: 0 auto 40px;
+    position: relative;
+    color: var(--ink-inverse);
+  }
+  .testimonial-attr {
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(244,238,218,0.55);
+    font-weight: 500;
+  }
+  .testimonial-attr strong { color: var(--accent-soft); font-weight: 600; }
+  .testimonial-quote--review { font-size: clamp(20px, 2.4vw, 28px); line-height: 1.45; padding-top: 110px; }
+  .testimonial-quote--review p { margin: 0 0 18px; }
+  .testimonial-quote--review p:last-child { margin-bottom: 0; }
+  .testimonial-stars { color: var(--accent-soft); font-size: 18px; letter-spacing: 0.2em; margin-bottom: 14px; position: relative; }
+  .testimonial-attr a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .am-section + .testimonial { margin-top: 72px; padding: 200px 48px 100px; }
+  .testimonial .fv-reviews { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; position: relative; }
+  .fv-review { display: flex; flex-direction: column; }
+  .fv-review .testimonial-quote--review { font-size: 20px; line-height: 1.55; padding-top: 0; margin-bottom: 28px; flex: 1; }
+  @media (max-width: 760px) {
+    .fv-photos { padding: 0 20px; gap: 12px; }
+    .am-section + .testimonial { padding: 180px 24px 72px; }
+    .testimonial .fv-reviews { grid-template-columns: 1fr; gap: 56px; }
+    .fv-review .testimonial-quote--review { font-size: 18px; }
+  }
 </style>
 </head>
 <body>
@@ -800,11 +874,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="eyebrow">First Visit</div>
   <h1>Your First Recovery Visit Is <em>50% Off</em></h1>
   <p class="lede">Experience Vital Athletic Recovery for the first time with full access to our self-directed recovery space, including cold plunge, sauna, red light therapy, compression and recovery tools.</p>
+  <p class="fv-price"><strong>$17.50</strong> + tax <s>$35</s></p>
   <p class="pg-fine">First-time visitors only. Reformer Pilates, Yoga and private sessions are not included.</p>
   <div class="pg-ctas">
-    <a href="https://vitalathleticrecovery.gymmasteronline.com/portal/membership/076c24e4886c2223b0d10bd58e702b88" target="_blank" rel="noopener noreferrer" class="pg-btn" data-cta="booking" data-product="day-pass">Try Your First Visit 50% Off</a>
+    <a href="https://vitalathleticrecovery.gymmasteronline.com/portal/membership/076c24e4886c2223b0d10bd58e702b88" target="_blank" rel="noopener noreferrer" class="pg-btn" data-cta="booking" data-product="day-pass">Book Your First Visit &middot; $17.50 + tax</a>
   </div>
 </header>
+
+<section class="fv-photos" aria-label="Photos of the studio">
+  <figure class="fv-wide"><img src="assets/cold-plunge/cold-plunge-room.jpg" width="1400" height="1050" alt="Row of cold plunge tubs by the front windows at Vital Athletic Recovery, with the saunas behind them"><figcaption>Cold plunge room</figcaption></figure>
+  <figure><img src="assets/lp/lp-sauna.jpg" width="900" height="700" alt="Three wood infrared sauna cabins lit inside, next to a window" loading="lazy"><figcaption>Infrared saunas</figcaption></figure>
+  <figure><img src="assets/popup-image-3.jpg" width="1200" height="1200" alt="Recovery lounge with black recliners and compression boots on the wall" loading="lazy"><figcaption>Compression area</figcaption></figure>
+</section>
 
 <main>
 
@@ -831,6 +912,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li>Private Pilates</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="testimonial" aria-label="Google reviews">
+  <div class="fv-reviews">
+  <div class="fv-review">
+    <blockquote class="testimonial-quote testimonial-quote--review">
+      <p>Amazing place to recover after a long-overnight shift !!! The sauna was so relaxing that I could have fallen asleep if I had let myself. You can tell that even minuscule details were polished and perfected for the sake of making the atmosphere of this space devoted to recovery and inviting for every visitor. If I was able to go after every one of my hospital shifts to wind down, I would. Awesome job !!!</p>
+    </blockquote>
+    <div class="testimonial-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+    <div class="testimonial-attr"><strong>Alex Shoppach</strong> &nbsp;·&nbsp; <a href="https://www.google.com/maps/search/?api=1&amp;query=Vital+Athletic+Recovery+718+N+Buckner+Blvd+Dallas+TX" target="_blank" rel="noopener noreferrer">Google Review</a></div>
+  </div>
+  <div class="fv-review">
+    <blockquote class="testimonial-quote testimonial-quote--review">
+      <p>I can’t get enough of this place.</p>
+      <p>Their yoga class has been a great addition to my weekly routine. The compression therapy, saunas, and cold plunges have helped my overall recovery and energy levels more than I expected. The space itself is beautiful. It is clean, calming &amp; very thoughtfully designed.</p>
+      <p>I highly recommend this studio for anyone looking to take their wellness &amp; recovery seriously.</p>
+    </blockquote>
+    <div class="testimonial-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+    <div class="testimonial-attr"><strong>Brian Milburn</strong> &nbsp;·&nbsp; <a href="https://www.google.com/maps/search/?api=1&amp;query=Vital+Athletic+Recovery+718+N+Buckner+Blvd+Dallas+TX" target="_blank" rel="noopener noreferrer">Google Review</a></div>
+  </div>
   </div>
 </section>
 
@@ -871,14 +973,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="am-section ab-section" aria-labelledby="classes-heading">
-  <div class="section-label">Want classes too?</div>
-  <h2 id="classes-heading">Add classes for <em>seven days.</em></h2>
-  <p>The 7-day trial includes every Reformer and Yoga class, plus the full recovery space, for $59 + tax.</p>
-  <p>Classes run with 2 or more bookings, so book ahead to lock in your spot. If a class hasn&rsquo;t reached 2 bookings two hours before start, we&rsquo;ll email you and return your credit.</p>
-  <p><a class="ab-link" href="https://vitalathleticrecovery.gymmasteronline.com/portal/membership/596311050acf26264d12c556412cc66d" target="_blank" rel="noopener noreferrer" data-cta="booking" data-product="trial-7day">See the 7-day trial →</a></p>
-</section>
-
 </main>
 
 <!-- CTA BAND -->
@@ -886,10 +980,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="cta-band-inner">
     <div class="section-label">Try It</div>
     <h2 id="cta-heading">See the studio.<br>Feel <em>the difference.</em></h2>
-    <p>Your First Recovery Visit Is 50% Off. Experience Vital Athletic Recovery for the first time with full access to our self-directed recovery space, including cold plunge, sauna, red light therapy, compression and recovery tools. First-time visitors only. Reformer Pilates, Yoga and private sessions are not included.</p>
+    <p>Your first recovery visit is $17.50 + tax, 50% off the regular $35. Experience Vital Athletic Recovery for the first time with full access to our self-directed recovery space, including cold plunge, sauna, red light therapy, compression and recovery tools. First-time visitors only. Reformer Pilates, Yoga and private sessions are not included.</p>
     <div class="cta-actions">
       <a href="index.html#memberships" class="btn-primary">See Memberships</a>
-      <a href="https://vitalathleticrecovery.gymmasteronline.com/portal/membership/076c24e4886c2223b0d10bd58e702b88" target="_blank" rel="noopener noreferrer" class="btn-ghost" data-cta="booking" data-product="day-pass">Try Your First Visit 50% Off →</a>
+      <a href="https://vitalathleticrecovery.gymmasteronline.com/portal/membership/076c24e4886c2223b0d10bd58e702b88" target="_blank" rel="noopener noreferrer" class="btn-ghost" data-cta="booking" data-product="day-pass">Book Your First Visit &middot; $17.50 + tax →</a>
     </div>
   </div>
 </section>
